@@ -1,0 +1,40 @@
+{
+  "observedOn": "2026-12-03",
+  "method": "Manually read publicly displayed Instagram and Facebook profiles in browser. Counts are snapshots, not live or campaign-attributed growth.",
+  "profiles": [
+    {
+      "brand": "Vian's Kitch Hub",
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/p/Vianskitchhub-61577341761410/",
+      "displayedFollowers": "46K",
+      "approximateFollowers": 46000,
+      "rounded": true,
+      "verifiedOn": "2026-12-03"
+    },
+    {
+      "brand": "Chempakam by Reshma",
+      "url": "https://www.instagram.com/chempakambyreshma/",
+      "displayedFollowers": "320K",
+      "approximateFollowers": 320000,
+      "rounded": true
+    },
+    {
+      "brand": "BM Handicrafts",
+      "url": "https://www.instagram.com/bm.handicrafts/",
+      "displayedFollowers": "29.6K",
+      "approximateFollowers": 29600,
+      "rounded": true
+    },
+    {
+      "brand": "DDRC Agilus Diagnostics",
+      "url": "https://www.instagram.com/ddrcagilusdiagnostics/",
+      "displayedFollowers": "4,652",
+      "approximateFollowers": 4652,
+      "rounded": false
+    }
+  ],
+  "pendingProfiles": [
+    "Automarvel",
+    "Seja's Absolute Fresh"
+  ]
+}

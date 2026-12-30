@@ -1,0 +1,16 @@
+import { readFile, writeFile } from 'node:fs/promises';
+const file = new URL('../index.html', import.meta.url);
+let html = await readFile(file, 'utf8');
+const panelsStart = html.indexOf('<div class="results-panels">');
+const panelsEnd = html.indexOf('<div class="results-footer">', panelsStart);
+if (panelsStart < 0 || panelsEnd < 0) throw new Error('Results panels not found');
+html = html.slice(0, panelsStart) + html.slice(panelsEnd);
+const workStart = html.indexOf('      <section class="work-section');
+const servicesStart = html.indexOf('      <section class="services-section', workStart);
+const servicesEnd = html.indexOf('      <div class="statement-band"', servicesStart);
+if (workStart < 0 || servicesStart < 0 || servicesEnd < 0) throw new Error('Section boundaries not found');
+html = html.slice(0, workStart) + html.slice(servicesStart, servicesEnd) + html.slice(workStart, servicesStart) + html.slice(servicesEnd);
+const arrow = '<span aria-hidden="true"><svg class="direction-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12" /></svg></span>';
+html = html.replace('Discover our work</a>', `Discover our work ${arrow}</a>`);
+html = html.replaceAll('<a href="#work">Our work <span>01</span></a>\n        <a href="#services">What we do <span>02</span></a>', '<a href="#services">What we do <span>02</span></a>\n        <a href="#work">Our work <span>01</span></a>');
+await writeFile(file, html);

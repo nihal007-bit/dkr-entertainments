@@ -1,0 +1,20 @@
+{
+  "name": "dkr-entertainments",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/prepare-sites.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "images": "node scripts/optimize-images.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.8",
+    "@fontsource/dm-serif-display": "^5.2.8"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5",
+    "vite": "^7.2.2"
+  }
+}
